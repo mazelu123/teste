@@ -1,0 +1,256 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Valores padrão (Light Mode) */
+:root {
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --text-color: #333;
+    --primary-color: #6c63ff;
+    --border-color: none;
+    --box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+
+}
+
+/* Quando o body tiver a classe .dark-theme, as variáveis mudam */
+body.dark-theme {
+    --bg-color: #1a1a1a;
+    --card-bg: #2d2d2d;
+    --text-color: #f4f4f4;
+    --primary-color: #a29bfe;
+        
+}
+
+/* Aplique as variáveis nos seus elementos */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background 0.3s, color 0.3s; /* Transição suave */
+}
+
+.todo-container {
+    background-color: var(--card-bg);
+}
+
+header h1 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.input-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: var(--primary-color);
+}
+
+#add-btn {
+    padding: 10px 18px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.3s;
+}
+#add-btn:hover {
+    opacity: 0.9;
+}
+#tema-btn {
+    padding: 10px 18px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.3s;
+}
+#tema-btn:hover {
+    opacity: 0.9;
+}
+#add-btn:hover {
+    opacity: 0.9;
+}
+
+
+#todo-list {
+    list-style: none;
+}
+
+.todo-item {
+    background: var(--card-bg);
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    border-left: 5px solid var(--primary-color);
+    transition: all 0.3s;
+    border-color: var(--primary-color);
+    box-shadow: #1a1a1a 0px 2px 4px, #1a1a1a 0px 2px 10px;
+}
+
+.todo-item.completed span {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.todo-item.completed {
+    border-left-color: var(--success-color);
+    opacity: 0.7;
+}
+
+.actions button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1.1rem;
+    margin-left: 8px;
+    transition: transform 0.2s;
+}
+
+.actions .complete-btn { color: var(--success-color); }
+.actions .delete-btn { color: var(--danger-color); }
+
+.actions button:hover {
+    transform: scale(1.2);
+}
+.icon{
+    width: 40px;
+    height: 40px;
+    margin-left: 10px;
+}
+/* Estilo para a área de seleção de tipo no Header */
+.type-selection {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+#task-type-select, #numeric-goal {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid ;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+#task-type-select {
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+}
+
+#numeric-goal {
+    width: 80px;
+}
+
+/* Estilos para a Tarefa Numérica na Lista */
+.task-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.progress-container {
+    margin-top: 5px;
+    width: 80%;
+}
+
+.counter {
+    font-weight: bold;
+    color: var(--primary-color);
+    font-size: 0.8rem;
+}
+
+.progress-bar {
+    height: 4px;
+    background: #e0e0e0;
+    border-radius: 2px;
+    margin-top: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--success-color);
+    width: 0%; /* Alterado via JS conforme o progresso */
+    transition: width 0.3s ease;
+}
+
+/* Botão de incremento */
+.actions .plus-btn {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.plus-btn:hover {
+    transform: scale(1.3);
+}
+:root {
+    --primary-color: #6c63ff;
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --success-color: #2ecc71;
+    --danger-color: #ff4d4d;
+}
+
+body {
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.todo-container {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 500px;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.type-selection { margin-bottom: 15px; display: flex; gap: 10px; justify-content: center; }
+
+.input-section { display: flex; gap: 10px; margin-bottom: 1.5rem; }
+
+input, select { padding: 10px; border: 2px solid #ddd; border-radius: 6px; outline: none; }
+
+#add-btn { background: var(--primary-color); color: white; border: none; cursor: pointer; border-radius: 6px; padding: 0 20px; font-weight: bold; }
+
+
+.todo-item.completed { border-left-color: var(--success-color); opacity: 0.6; }
+.todo-item.completed span { text-decoration: line-through; }
+
+.progress-bar { width: 100px; height: 6px; background: #ddd; border-radius: 3px; margin-top: 5px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--success-color); transition: width 0.3s; }
+
+.actions button { border: none; background: none; cursor: pointer; font-size: 1.1rem; margin-left: 5px; }
+.delete-btn { color: var(--danger-color); }
+.complete-btn { color: var(--success-color); }
+.plus-btn { color: var(--primary-color); font-weight: bold; }
